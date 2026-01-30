@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Representante do Reino</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="https://representantedoreino.com.br/wp-content/uploads/2021/12/cropped-representante-do-reino-32x32.png" type="image/png">
+    <style>
+        :root {
+            --primary-color: #075AAE;
+            --primary-dark: #054A8E;
+            --primary-light: #E6F0FA;
+            --primary-lighter: #F5F9FD;
+            --accent-color: #0A7AD4;
+            --text-primary: #1A1A2E;
+            --text-secondary: #4A5568;
+            --text-muted: #718096;
+            --divider-color: #E2E8F0;
+            --background: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --header-bg: #0F0F1A;
+            --success: #10B981;
+            --success-dark: #059669;
+            --danger: #EF4444;
+            --danger-dark: #DC2626;
+            --warning: #F59E0B;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-primary: 0 4px 14px rgba(7, 90, 174, 0.25);
+            --transition-fast: 150ms ease;
+            --transition-normal: 250ms ease;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--background) 0%, var(--primary-lighter) 100%);
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 48px 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            max-width: 420px;
+            width: 100%;
+            border: 1px solid var(--divider-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        }
+
+        .login-card h1 {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 32px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .login-card .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-card .logo img {
+            max-width: 160px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Admin Panel */
+        .admin-container {
+            display: none;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, var(--header-bg) 0%, #1A1A2E 100%);
+            color: white;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .admin-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(7, 90, 174, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .admin-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-header h1 i {
+            color: var(--primary-color);
+        }
+
+        .admin-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-header .user-info span {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .admin-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--divider-color);
+            padding: 14px 26px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .tab-btn.active i {
+            color: white;
+        }
+
+        .tab-btn i {
+            color: var(--primary-color);
+            transition: color var(--transition-normal);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .admin-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 28px;
+            overflow: hidden;
+            border: 1px solid var(--divider-color);
+            transition: all var(--transition-normal);
+        }
+
+        .admin-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .admin-card-header {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #D6E8F7 100%);
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--divider-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-card-header h2 {
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .admin-card-header h2 i {
+            color: white;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+        }
+
+        .admin-card-body {
+            padding: 24px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--divider-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+            background: var(--card-bg);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(7, 90, 174, 0.1);
+        }
+
+        .form-control:hover {
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 26px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(7, 90, 174, 0.35);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-sm {
+            padding: 10px 18px;
+            font-size: 0.9rem;
+        }
+
+        /* List Items */
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--divider-color);
+            transition: all var(--transition-normal);
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+        }
+
+        .item-list li:hover {
+            background: linear-gradient(135deg, var(--primary-lighter) 0%, white 100%);
+            transform: translateX(4px);
+        }
+
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .item-info i {
+            font-size: 1.4rem;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+        }
+
+        .item-info span {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Events */
+        .event-item {
+            background: linear-gradient(135deg, var(--primary-lighter) 0%, white 100%);
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--divider-color);
+            transition: all var(--transition-normal);
+        }
+
+        .event-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(7, 90, 174, 0.2);
+        }
+
+        .event-date {
+            font-weight: 700;
+            color: var(--primary-dark);
+            min-width: 100px;
+            font-size: 0.95rem;
+        }
+
+        .event-title {
+            flex: 1;
+            margin: 0 18px;
+            font-weight: 500;
+        }
+
+        .event-type {
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .event-type.jejum {
+            background-color: #ECFDF5;
+            color: #065F46;
+        }
+
+        .event-type.oracao {
+            background-color: #EFF6FF;
+            color: #1E40AF;
+        }
+
+        .event-type.outro {
+            background-color: #FFF7ED;
+            color: #C2410C;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            max-width: 520px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--divider-color);
+        }
+
+        .modal-header h3 {
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all var(--transition-normal);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #FEF2F2 0%, #FECACA 100%);
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #D6E8F7 100%);
+            color: var(--primary-dark);
+            border: 1px solid #BFDBFE;
+        }
+
+        /* Icon Select */
+        .icon-select {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .icon-option {
+            padding: 16px;
+            text-align: center;
+            border: 2px solid var(--divider-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .icon-option:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-lighter);
+            transform: scale(1.05);
+        }
+
+        .icon-option.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-light) 0%, #D6E8F7 100%);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .icon-option i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 48px;
+            color: var(--text-muted);
+        }
+
+        .loading i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            animation: spin 1s linear infinite;
+            margin-bottom: 12px;
+        }
+
+        .loading p {
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .tabs {
+                justify-content: center;
+            }
+
+            .tab-btn {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .event-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .event-title {
+                margin: 0;
+            }
+
+            .icon-select {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .admin-content {
+                padding: 24px 16px;
+            }
+
+            .admin-card-body {
+                padding: 20px;
+            }
+
+            .login-card {
+                padding: 36px 24px;
+            }
+        }
+
+        /* Link voltar */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 24px;
+            font-weight: 600;
+            padding: 10px 18px;
+            background: var(--primary-lighter);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-normal);
+        }
+
+        .back-link:hover {
+            background: var(--primary-light);
+            transform: translateX(-4px);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--divider-color);
+            margin-bottom: 16px;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Container -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <div class="logo">
+                <img src="../assets/imagens/logo2.png" alt="Logo">
+            </div>
+            <h1>Painel Administrativo</h1>
+            <div id="loginAlert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" class="form-control" placeholder="Sua senha" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Container -->
+    <div class="admin-container" id="adminContainer">
+        <header class="admin-header">
+            <h1><i class="fas fa-cog"></i> Painel Administrativo</h1>
+            <div class="user-info">
+                <span id="userEmail"></span>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            <a href="../index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Voltar ao site
+            </a>
+
+            <div id="adminAlert"></div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="jejum">
+                    <i class="fas fa-utensils"></i> Jejum
+                </button>
+                <button class="tab-btn" data-tab="oracao">
+                    <i class="fas fa-praying-hands"></i> Oracao
+                </button>
+                <button class="tab-btn" data-tab="cronograma">
+                    <i class="fas fa-calendar-alt"></i> Cronograma
+                </button>
+            </div>
+
+            <!-- Tab: Jejum -->
+            <div class="tab-content active" id="tab-jejum">
+                <!-- Periodo do Jejum -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2><i class="fas fa-calendar"></i> Periodo do Jejum</h2>
+                    </div>
+                    <div class="admin-card-body">
+                        <form id="jejumPeriodoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="jejum_mes">Mes</label>
+                                    <select id="jejum_mes" class="form-control">
+                                        <option value="01">Janeiro</option>
+                                        <option value="02">Fevereiro</option>
+                                        <option value="03">Marco</option>
+                                        <option value="04">Abril</option>
+                                        <option value="05">Maio</option>
+                                        <option value="06">Junho</option>
+                                        <option value="07">Julho</option>
+                                        <option value="08">Agosto</option>
+                                        <option value="09">Setembro</option>
+                                        <option value="10">Outubro</option>
+                                        <option value="11">Novembro</option>
+                                        <option value="12">Dezembro</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="jejum_primeiro_dia">Primeiro Dia</label>
+                                    <input type="number" id="jejum_primeiro_dia" class="form-control" min="1" max="31">
+                                </div>
+                                <div class="form-group">
+                                    <label for="jejum_segundo_dia">Segundo Dia</label>
+                                    <input type="number" id="jejum_segundo_dia" class="form-control" min="1" max="31">
+                                </div>
+                                <div class="form-group">
+                                    <label for="jejum_ultimo_dia">Ultimo Dia</label>
+                                    <input type="number" id="jejum_ultimo_dia" class="form-control" min="1" max="31">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="jejum_dia_semana_i">Dia da Semana (Inicio)</label>
+                                    <select id="jejum_dia_semana_i" class="form-control">
+                                        <option value="Domingo">Domingo</option>
+                                        <option value="Segunda">Segunda</option>
+                                        <option value="Terca">Terca</option>
+                                        <option value="Quarta">Quarta</option>
+                                        <option value="Quinta">Quinta</option>
+                                        <option value="Sexta">Sexta</option>
+                                        <option value="Sabado">Sabado</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="jejum_dia_semana_f">Dia da Semana (Fim)</label>
+                                    <select id="jejum_dia_semana_f" class="form-control">
+                                        <option value="Domingo">Domingo</option>
+                                        <option value="Segunda">Segunda</option>
+                                        <option value="Terca">Terca</option>
+                                        <option value="Quarta">Quarta</option>
+                                        <option value="Quinta">Quinta</option>
+                                        <option value="Sexta">Sexta</option>
+                                        <option value="Sabado">Sabado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="jejum_horas_jovens_1">Horas Jovens (dias 1-2)</label>
+                                    <input type="text" id="jejum_horas_jovens_1" class="form-control" inputmode="numeric" pattern="\d{1,2}-\d{1,2}" placeholder="4-6" title="Formato esperado: 4-6">
+                                </div>
+                                <div class="form-group">
+                                    <label for="jejum_horas_jovens_2">Horas Jovens (ultimo dia)</label>
+                                    <input type="text" id="jejum_horas_jovens_2" class="form-control" inputmode="numeric" pattern="\d{1,2}-\d{1,2}" placeholder="4-6" title="Formato esperado: 4-6">
+                                </div>
+                                <div class="form-group">
+                                    <label for="jejum_horas_adultos_1">Horas Adultos (dias 1-2)</label>
+                                    <input type="text" id="jejum_horas_adultos_1" class="form-control" inputmode="numeric" pattern="\d{1,2}-\d{1,2}" placeholder="4-6" title="Formato esperado: 4-6">
+                                </div>
+                                <div class="form-group">
+                                    <label for="jejum_horas_adultos_2">Horas Adultos (ultimo dia)</label>
+                                    <input type="text" id="jejum_horas_adultos_2" class="form-control" inputmode="numeric" pattern="\d{1,2}-\d{1,2}" placeholder="4-6" title="Formato esperado: 4-6">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Salvar Periodo
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Topicos de Oracao do Jejum -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2><i class="fas fa-praying-hands"></i> Topicos de Oracao do Jejum</h2>
+                        <button class="btn btn-primary btn-sm" id="addTopicoJejumBtn">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                    <div class="admin-card-body">
+                        <ul class="item-list" id="topicosJejumList">
+                            <div class="loading">
+                                <i class="fas fa-spinner"></i>
+                                <p>Carregando...</p>
+                            </div>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Oracao -->
+            <div class="tab-content" id="tab-oracao">
+                <!-- Periodo de Oracao -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2><i class="fas fa-calendar"></i> Periodo de Oracao</h2>
+                    </div>
+                    <div class="admin-card-body">
+                        <form id="oracaoPeriodoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="oracao_data_inicio">Data Inicio</label>
+                                    <input type="date" id="oracao_data_inicio" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="oracao_data_fim">Data Fim</label>
+                                    <input type="date" id="oracao_data_fim" class="form-control">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Salvar Periodo
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sugestoes de Oracao -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2><i class="fas fa-lightbulb"></i> Sugestoes de Oracao</h2>
+                        <button class="btn btn-primary btn-sm" id="addSugestaoOracaoBtn">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                    <div class="admin-card-body">
+                        <ul class="item-list" id="sugestoesOracaoList">
+                            <div class="loading">
+                                <i class="fas fa-spinner"></i>
+                                <p>Carregando...</p>
+                            </div>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Cronograma -->
+            <div class="tab-content" id="tab-cronograma">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2><i class="fas fa-calendar-alt"></i> Eventos do Cronograma</h2>
+                        <button class="btn btn-primary btn-sm" id="addEventoBtn">
+                            <i class="fas fa-plus"></i> Adicionar Evento
+                        </button>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="form-row" style="margin-bottom: 24px;">
+                            <div class="form-group">
+                                <label for="filtroMes">Filtrar por Mes</label>
+                                <select id="filtroMes" class="form-control">
+                                    <option value="">Todos</option>
+                                    <option value="0">Janeiro</option>
+                                    <option value="1">Fevereiro</option>
+                                    <option value="2">Marco</option>
+                                    <option value="3">Abril</option>
+                                    <option value="4">Maio</option>
+                                    <option value="5">Junho</option>
+                                    <option value="6">Julho</option>
+                                    <option value="7">Agosto</option>
+                                    <option value="8">Setembro</option>
+                                    <option value="9">Outubro</option>
+                                    <option value="10">Novembro</option>
+                                    <option value="11">Dezembro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="filtroAno">Ano</label>
+                                <input type="number" id="filtroAno" class="form-control" value="2025">
+                            </div>
+                        </div>
+                        <div id="eventosList">
+                            <div class="loading">
+                                <i class="fas fa-spinner"></i>
+                                <p>Carregando...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal: Adicionar/Editar Topico -->
+    <div class="modal" id="topicoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="topicoModalTitle">Adicionar Topico</h3>
+                <button class="modal-close" id="closeTopicoModal">&times;</button>
+            </div>
+            <form id="topicoForm">
+                <input type="hidden" id="topicoId">
+                <input type="hidden" id="topicoType">
+                <div class="form-group">
+                    <label for="topicoTexto">Texto do Topico</label>
+                    <input type="text" id="topicoTexto" class="form-control" placeholder="Ex: Sua familia" required>
+                </div>
+                <div class="form-group">
+                    <label>Icone</label>
+                    <div class="icon-select" id="iconSelect">
+                        <div class="icon-option selected" data-icon="fa-home"><i class="fas fa-home"></i></div>
+                        <div class="icon-option" data-icon="fa-heart"><i class="fas fa-heart"></i></div>
+                        <div class="icon-option" data-icon="fa-users"><i class="fas fa-users"></i></div>
+                        <div class="icon-option" data-icon="fa-church"><i class="fas fa-church"></i></div>
+                        <div class="icon-option" data-icon="fa-book"><i class="fas fa-book"></i></div>
+                        <div class="icon-option" data-icon="fa-brain"><i class="fas fa-brain"></i></div>
+                        <div class="icon-option" data-icon="fa-unlock"><i class="fas fa-unlock"></i></div>
+                        <div class="icon-option" data-icon="fa-globe-americas"><i class="fas fa-globe-americas"></i></div>
+                        <div class="icon-option" data-icon="fa-hands-helping"><i class="fas fa-hands-helping"></i></div>
+                        <div class="icon-option" data-icon="fa-cross"><i class="fas fa-cross"></i></div>
+                        <div class="icon-option" data-icon="fa-dove"><i class="fas fa-dove"></i></div>
+                        <div class="icon-option" data-icon="fa-star"><i class="fas fa-star"></i></div>
+                    </div>
+                    <input type="hidden" id="topicoIcone" value="fa-home">
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">
+                    <i class="fas fa-save"></i> Salvar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar/Editar Evento -->
+    <div class="modal" id="eventoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="eventoModalTitle">Adicionar Evento</h3>
+                <button class="modal-close" id="closeEventoModal">&times;</button>
+            </div>
+            <form id="eventoForm">
+                <input type="hidden" id="eventoId">
+                <div class="form-group">
+                    <label for="eventoData">Data</label>
+                    <input type="date" id="eventoData" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventoTitulo">Titulo</label>
+                    <input type="text" id="eventoTitulo" class="form-control" placeholder="Ex: Oracao 1 dia" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventoTipo">Tipo</label>
+                    <select id="eventoTipo" class="form-control">
+                        <option value="oracao">Oracao</option>
+                        <option value="jejum">Jejum</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">
+                    <i class="fas fa-save"></i> Salvar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Representante do Reino - Instrucoes de Oracao</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/estilos/principal.css">
+    <link rel="stylesheet" href="../assets/estilos/tour.css">
+    <link rel="shortcut icon" href="https://representantedoreino.com.br/wp-content/uploads/2021/12/cropped-representante-do-reino-32x32.png" type="image/png">
+</head>
+
+<body>
+    <header class="header">
+        <div class="imageContainer">
+            <img src="../assets/imagens/logo2.png" alt="Logo">
+        </div>
+
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="mainNav" data-tour-step="1" data-tour-title="Navegacao" data-tour-text="Use o menu para trocar entre as paginas do site.">
+            <a href="../index.html">Jejum</a>
+            <a class="atual" href="#">Oracao</a>
+            <a href="devocional.html">Devocional</a>
+            <a href="cronograma.html">Cronograma</a>
+        </nav>
+
+        <div class="overlay" id="overlay"></div>
+    </header>
+
+    <main class="container" id="mainContent">
+        <!-- SKELETON LOADING -->
+        <div id="skeletonContainer">
+            <!-- Skeleton: Card Periodo -->
+            <section class="card periodo-card skeleton-card">
+                <div class="card-header">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div class="skeleton skeleton-title"></div>
+                </div>
+                <div class="card-body" style="text-align: center; padding: 25px 20px;">
+                    <div class="skeleton skeleton-badge" style="margin-bottom: 10px;"></div>
+                </div>
+            </section>
+
+            <!-- Skeleton: Card Instrucoes -->
+            <section class="card instrucoes-card skeleton-card">
+                <div class="card-header">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div class="skeleton skeleton-title"></div>
+                </div>
+                <div class="card-body">
+                    <div class="skeleton skeleton-text-line"></div>
+                    <div class="skeleton skeleton-text-line" style="width: 90%;"></div>
+                    <div class="skeleton skeleton-text-line" style="width: 60%;"></div>
+                    <div class="skeleton skeleton-text-line"></div>
+                    <div class="skeleton skeleton-text-line" style="width: 85%;"></div>
+                    <div class="skeleton skeleton-info-box" style="margin-top: 20px;"></div>
+                </div>
+            </section>
+
+            <!-- Skeleton: Botao -->
+            <div class="skeleton skeleton-button"></div>
+        </div>
+
+        <!-- CONTEUDO REAL -->
+        <div id="realContent" style="display: none;">
+            <section class="card periodo-card" data-tour-step="2" data-tour-title="Periodo de Oracao" data-tour-text="Veja o periodo desta campanha de oracao.">
+                <div class="card-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h2>Periodo</h2>
+                </div>
+                <div class="card-body">
+                    <div class="date-badge">
+                        <span id="dataInicio">--/--</span> a <span id="dataFim">--/--</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card instrucoes-card" data-tour-step="3" data-tour-title="Instrucoes" data-tour-text="Aqui estao as orientacoes para este desafio.">
+                <div class="card-header">
+                    <i class="fas fa-list-ul"></i>
+                    <h2>Instrucoes</h2>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><i class="fas fa-check"></i> Como este e o primeiro desafio, nao ha um tempo minimo ou maximo de oracao, apenas ore.</li>
+                        <li><i class="fas fa-star"></i> Priorize qualidade em vez de quantidade.</li>
+                        <li><i class="fas fa-book"></i> Sempre leia a Biblia.</li>
+                        <li><i class="fas fa-volume-mute"></i> Em alguns momentos, reserve um tempo para ficar em silencio, pois o silencio pode tambem ser considerado uma oracao. No silencio, voce podera aprender a discernir Deus falando com voce.</li>
+                        <li><i class="fas fa-comments"></i> E o mais importante: ore como se fosse uma conversa, pois realmente e, oracao e relacionamento com Deus.</li>
+                    </ul>
+
+                    <div class="alert">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>Lembre-se que a oracao nao precisa ser formal ou elaborada. Deus esta interessado no seu coracao sincero e em seu relacionamento com Ele.</p>
+                    </div>
+                </div>
+            </section>
+
+            <button id="showPrayer" class="button" data-tour-step="4" data-tour-title="Sugestoes de Oracao" data-tour-text="Clique para ver as sugestoes de oracao.">
+                <span id="buttonText">Ver Sugestoes de Oracao</span>
+                <i id="buttonIcon" class="fas fa-chevron-down"></i>
+            </button>
+
+            <section id="prayerTopics" class="card prayer-topics">
+                <div class="card-header">
+                    <i class="fas fa-praying-hands"></i>
+                    <h2>Sugestoes de Oracao</h2>
+                </div>
+                <div class="card-body">
+                    <div class="prayer-grid" id="prayerGrid">
+                        <!-- Sera preenchido dinamicamente -->
+                    </div>
+
+                    <div class="scripture">
+                        <h3><strong>Filipenses 4:6-7</strong></h3>
+                        <p><strong>[6]</strong> Nao andem ansiosos por coisa alguma, mas em tudo, pela oracao e suplicas, e com acao de gracas, apresentem seus pedidos a Deus.</p>
+                        <p><strong>[7]</strong> E a paz de Deus, que excede todo o entendimento, guardara o coracao e a mente de voces em Cristo Jesus.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="../scripts/oracao.js"></script>
+    <script type="module" src="../scripts/tour.js"></script>
+</body>
+
+</html>

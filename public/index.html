@@ -4,162 +4,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Representante do Reino - Intruções do Jejum</title>
+    <title>Representante do Reino - Instrucoes do Jejum</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@300;400;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/estilos/principal.css">
+    <link rel="stylesheet" href="assets/estilos/tour.css">
     <link rel="shortcut icon" href="https://representantedoreino.com.br/wp-content/uploads/2021/12/cropped-representante-do-reino-32x32.png" type="image/png">
 </head>
 
 <body>
     <header class="header">
         <div class="imageContainer">
-            <img src="logo2.png" alt="Logo">
+            <img src="assets/imagens/logo2.png" alt="Logo">
         </div>
-        
+
         <div class="menu-toggle" id="menuToggle">
             <span></span>
             <span></span>
             <span></span>
         </div>
-        
-        <nav id="mainNav">
+
+        <nav id="mainNav" data-tour-step="1" data-tour-title="Navegacao" data-tour-text="Use o menu para acessar Jejum, Oracao, Devocional e Cronograma.">
             <a class="atual" href="index.html">Jejum</a>
-            <a href="o.html#Oração">Oração</a>
-            <a href="c.html#Devocional">Devocional</a>          
-            <a href="cronograma.html#Cronograma">Cronograma</a>
+            <a href="paginas/oracao.html">Oracao</a>
+            <a href="paginas/devocional.html">Devocional</a>
+            <a href="paginas/cronograma.html">Cronograma</a>
         </nav>
-        
+
         <div class="overlay" id="overlay"></div>
     </header>
 
-    <main class="container">
-        <section class="card periodo-card">
-            <div class="card-header">
-                <i class="fas fa-calendar-alt"></i>
-                <h2>Período</h2>
-            </div>
-            <div class="card-body">
-                <div class="date-badge">
-                    <span id="dataInicio"></span> a <span id="dataFim"></span>
+    <main class="container" id="mainContent">
+        <!-- SKELETON LOADING -->
+        <div id="skeletonContainer">
+            <!-- Skeleton: Card Periodo -->
+            <section class="card periodo-card skeleton-card">
+                <div class="card-header">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div class="skeleton skeleton-title"></div>
                 </div>
-                <p class="dias-semana">(<span id="diaSemanaInicio"></span> a <span id="diaSemanFim"></span>)</p>
-            </div>
-        </section>
-
-        <section class="card instrucoes-card">
-            <div class="card-header">
-                <i class="fas fa-list-ul"></i>
-                <h2>Instruções</h2>
-            </div>
-            <div class="card-body">
-                <div class="faixa-etaria">
-                    <div class="faixa-etaria-header">
-                        <i class="fas fa-child"></i>
-                        <h3><strong>Menor de 18 anos:</strong></h3>
-                    </div>
-                    <ul>
-                        <li><span id="horasJovens1"></span> horas diárias sem qualquer refeição nas datas <span
-                                id="dataInicio2"></span> e <span id="dataIntermediaria"></span>.</li>
-                        <li><span id="horasJovens2"></span> horas no último dia <span id="dataFim2"></span></li>
-                    </ul>
+                <div class="card-body" style="text-align: center; padding: 25px 20px;">
+                    <div class="skeleton skeleton-badge" style="margin-bottom: 10px;"></div>
+                    <div class="skeleton skeleton-text-line" style="width: 150px; margin: 0 auto;"></div>
                 </div>
+            </section>
 
-                <div class="faixa-etaria">
-                    <div class="faixa-etaria-header">
-                        <i class="fas fa-user"></i>
-                        <h3><strong>Maior de 18 anos:</strong></h3>
-                    </div>
-                    <ul>
-                        <li><span id="horasAdultos1"></span> horas diárias sem qualquer refeição nas datas <span
-                                id="dataInicio3"></span> e <span id="dataIntermediaria2"></span>.</li>
-                        <li><span id="horasAdultos2"></span> horas no último dia <span id="dataFim3"></span></li>
-                    </ul>
+            <!-- Skeleton: Card Instrucoes -->
+            <section class="card instrucoes-card skeleton-card">
+                <div class="card-header">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div class="skeleton skeleton-title"></div>
                 </div>
+                <div class="card-body">
+                    <!-- Faixa etaria 1 -->
+                    <div class="skeleton-faixa">
+                        <div class="skeleton-faixa-header">
+                            <div class="skeleton skeleton-icon-sm"></div>
+                            <div class="skeleton skeleton-subtitle"></div>
+                        </div>
+                        <div class="skeleton skeleton-text-line"></div>
+                        <div class="skeleton skeleton-text-line" style="width: 60%;"></div>
+                    </div>
 
-                <div class="info-box">
-                    <p>Estas horas não são os horários específicos para ficarmos de jejum, mas a
-                        <strong>quantidade</strong> de horas em qualquer período do dia.</p>
-                </div>
+                    <!-- Faixa etaria 2 -->
+                    <div class="skeleton-faixa">
+                        <div class="skeleton-faixa-header">
+                            <div class="skeleton skeleton-icon-sm"></div>
+                            <div class="skeleton skeleton-subtitle"></div>
+                        </div>
+                        <div class="skeleton skeleton-text-line"></div>
+                        <div class="skeleton skeleton-text-line" style="width: 60%;"></div>
+                    </div>
 
-                <div class="regras">
-                    <h3><i class="fas fa-exclamation-circle"></i> Regras importantes:</h3>
-                    <ul>
-                        <li><i class="fas fa-times"></i> <strong>Sem açucar</strong> durante todos os dias do jejum</li>
-                        <li><i class="fas fa-tint"></i> Pode beber água durante as horas do jejum (sem exageros).</li>
-                        <li><i class="fas fa-pills"></i> Pequenas refeições somente em caso de <strong>prescrição
-                                médica</strong> devido problemas de saúde.</li>
-                        <li><i class="fas fa-bed"></i> Não dormir durante as horas do jejum.</li>
-                        <li><i class="fas fa-clock"></i> Desta vez sem tempo mínimo ou máximo de oração</li>
-                        <li><i class="fas fa-undo"></i> Se por acaso quebrar acidentalmente o jejum, pedir perdão a Deus
-                            e voltar ao jejum nas horas em que parou, adicionando 10m a 30m dependendo da quantidade que
-                            ingeriu.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+                    <!-- Info box -->
+                    <div class="skeleton skeleton-info-box"></div>
 
-        <button id="showPrayer" class="button">
-            <span id="buttonText">Ver Tópicos de Oração</span>
-            <i id="buttonIcon" class="fas fa-chevron-down"></i>
-        </button>
-
-        <section id="prayerTopics" class="card prayer-topics">
-            <div class="card-header">
-                <i class="fas fa-praying-hands"></i>
-                <h2>Tópicos de oração</h2>
-            </div>
-            <div class="card-body">
-                <div class="prayer-grid">
-                    <div class="prayer-item">
-                        <i class="fas fa-home"></i>
-                        <span>Sua família</span>
-                    </div>
-                    <div class="prayer-item">
-                        <i class="fas fa-unlock"></i>
-                        <span>Libertação de pecados</span>
-                    </div>
-                    <div class="prayer-item">
-                        <i class="fas fa-book"></i>
-                        <span>Constância devocional</span>
-                    </div>
-                    <div class="prayer-item">
-                        <i class="fas fa-brain"></i>
-                        <span>Sabedoria para tomar decisões</span>
-                    </div>
-                    <div class="prayer-item">
-                        <i class="fas fa-users"></i>
-                        <span>Por aqueles que você conhece que não aceitaram Jesus</span>
-                    </div>
-                    <div class="prayer-item">
-                        <i class="fas fa-heart"></i>
-                        <span>Livre</span>
+                    <!-- Regras -->
+                    <div class="skeleton-regras">
+                        <div class="skeleton skeleton-subtitle" style="width: 200px; margin-bottom: 15px;"></div>
+                        <div class="skeleton skeleton-text-line"></div>
+                        <div class="skeleton skeleton-text-line" style="width: 85%;"></div>
+                        <div class="skeleton skeleton-text-line" style="width: 90%;"></div>
+                        <div class="skeleton skeleton-text-line" style="width: 70%;"></div>
+                        <div class="skeleton skeleton-text-line" style="width: 80%;"></div>
+                        <div class="skeleton skeleton-text-line"></div>
                     </div>
                 </div>
+            </section>
 
-                <div class="alert">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <p><strong>ATENÇÃO</strong> Quando decidido entrar em um propósito com Deus, devemos estar dispostos
-                        a cumpri-lo, por isso só entre tendo certeza que irá concluir.</p>
-                </div>
+            <!-- Skeleton: Botao -->
+            <div class="skeleton skeleton-button"></div>
+        </div>
 
-                <div class="scripture">
-                    <h3><strong>Eclesiastes 5:4-5</strong></h3>
-                    <p><strong>[4]</strong> Quando você fizer um voto a Deus, cumpra‑o sem demora, pois os tolos
-                        desagradam a Deus; cumpra o seu voto.</p>
-                    <p><strong>[5]</strong> É melhor não fazer voto do que fazer e não cumprir.</p>
+        <!-- CONTEUDO REAL (oculto inicialmente) -->
+        <div id="realContent" style="display: none;">
+            <section class="card periodo-card" id="periodoCard" data-tour-step="2" data-tour-title="Periodo do Jejum" data-tour-text="Aqui voce ve o inicio e o fim do proposito.">
+                <div class="card-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h2>Periodo</h2>
                 </div>
-            </div>
-        </section>
+                <div class="card-body">
+                    <div class="date-badge">
+                        <span id="dataInicio"></span> a <span id="dataFim"></span>
+                    </div>
+                    <p class="dias-semana">(<span id="diaSemanaInicio"></span> a <span id="diaSemanFim"></span>)</p>
+                </div>
+            </section>
+
+            <section class="card instrucoes-card" id="instrucoesCard" data-tour-step="3" data-tour-title="Instrucoes" data-tour-text="Leia as orientacoes e regras importantes para o jejum.">
+                <div class="card-header">
+                    <i class="fas fa-list-ul"></i>
+                    <h2>Instrucoes</h2>
+                </div>
+                <div class="card-body">
+                    <div class="faixa-etaria">
+                        <div class="faixa-etaria-header">
+                            <i class="fas fa-child"></i>
+                            <h3><strong>Menor de 18 anos:</strong></h3>
+                        </div>
+                        <ul>
+                            <li><span id="horasJovens1"></span> horas diarias sem qualquer refeicao nas datas <span
+                                    id="dataInicio2"></span> e <span id="dataIntermediaria"></span>.</li>
+                            <li><span id="horasJovens2"></span> horas no ultimo dia <span id="dataFim2"></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="faixa-etaria">
+                        <div class="faixa-etaria-header">
+                            <i class="fas fa-user"></i>
+                            <h3><strong>Maior de 18 anos:</strong></h3>
+                        </div>
+                        <ul>
+                            <li><span id="horasAdultos1"></span> horas diarias sem qualquer refeicao nas datas <span
+                                    id="dataInicio3"></span> e <span id="dataIntermediaria2"></span>.</li>
+                            <li><span id="horasAdultos2"></span> horas no ultimo dia <span id="dataFim3"></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="info-box">
+                        <p>Estas horas nao sao os horarios especificos para ficarmos de jejum, mas a
+                            <strong>quantidade</strong> de horas em qualquer periodo do dia.</p>
+                    </div>
+
+                    <div class="regras">
+                        <h3><i class="fas fa-exclamation-circle"></i> Regras importantes:</h3>
+                        <ul>
+                            <li><i class="fas fa-times"></i> <strong>Sem acucar</strong> durante todos os dias do jejum</li>
+                            <li><i class="fas fa-tint"></i> Pode beber agua durante as horas do jejum (sem exageros).</li>
+                            <li><i class="fas fa-pills"></i> Pequenas refeicoes somente em caso de <strong>prescricao
+                                    medica</strong> devido problemas de saude.</li>
+                            <li><i class="fas fa-bed"></i> Nao dormir durante as horas do jejum.</li>
+                            <li><i class="fas fa-clock"></i> Desta vez sem tempo minimo ou maximo de oracao</li>
+                            <li><i class="fas fa-undo"></i> Se por acaso quebrar acidentalmente o jejum, pedir perdao a Deus
+                                e voltar ao jejum nas horas em que parou, adicionando 10m a 30m dependendo da quantidade que
+                                ingeriu.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <button id="showPrayer" class="button" data-tour-step="4" data-tour-title="Topicos de Oracao" data-tour-text="Clique para abrir ou fechar os topicos de oracao.">
+                <span id="buttonText">Ver Topicos de Oracao</span>
+                <i id="buttonIcon" class="fas fa-chevron-down"></i>
+            </button>
+
+            <section id="prayerTopics" class="card prayer-topics">
+                <div class="card-header">
+                    <i class="fas fa-praying-hands"></i>
+                    <h2>Topicos de oracao</h2>
+                </div>
+                <div class="card-body">
+                    <div class="prayer-grid" id="prayerGrid">
+                        <!-- Sera preenchido dinamicamente -->
+                    </div>
+
+                    <div class="alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p><strong>ATENCAO</strong> Quando decidido entrar em um proposito com Deus, devemos estar dispostos
+                            a cumpri-lo, por isso so entre tendo certeza que ira concluir.</p>
+                    </div>
+
+                    <div class="scripture">
+                        <h3><strong>Eclesiastes 5:4-5</strong></h3>
+                        <p><strong>[4]</strong> Quando voce fizer um voto a Deus, cumpra-o sem demora, pois os tolos
+                            desagradam a Deus; cumpra o seu voto.</p>
+                        <p><strong>[5]</strong> E melhor nao fazer voto do que fazer e nao cumprir.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
-
-
-    <script type="module" src="script.js"></script>
+    <script type="module" src="scripts/jejum.js"></script>
+    <script type="module" src="scripts/tour.js"></script>
 </body>
 
 </html>

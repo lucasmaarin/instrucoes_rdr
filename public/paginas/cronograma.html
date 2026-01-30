@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Representante do Reino - Cronograma</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/estilos/cronograma.css">
+    <link rel="stylesheet" href="../assets/estilos/tour.css">
+    <link rel="shortcut icon" href="https://representantedoreino.com.br/wp-content/uploads/2021/12/cropped-representante-do-reino-32x32.png" type="image/png">
+</head>
+
+<body>
+    <header class="header">
+        <div class="imageContainer">
+            <img src="../assets/imagens/logo2.png" alt="Logo">
+        </div>
+
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="mainNav" data-tour-step="1" data-tour-title="Navegacao" data-tour-text="Acesse outras paginas do site pelo menu.">
+            <a href="../index.html">Jejum</a>
+            <a href="oracao.html">Oracao</a>
+            <a href="devocional.html">Devocional</a>
+            <a class="atual" href="#">Cronograma</a>
+        </nav>
+
+        <div class="overlay" id="overlay"></div>
+    </header>
+
+    <div class="container" id="mainContent">
+        <!-- SKELETON LOADING -->
+        <div id="skeletonContainer">
+            <div class="section-header skeleton-card">
+                <div class="skeleton skeleton-icon"></div>
+                <div class="skeleton skeleton-title" style="width: 180px;"></div>
+            </div>
+
+            <div class="calendar-header">
+                <div class="skeleton skeleton-subtitle" style="width: 150px; height: 28px;"></div>
+                <div class="nav-buttons">
+                    <div class="skeleton" style="width: 100px; height: 40px; border-radius: 8px;"></div>
+                    <div class="skeleton" style="width: 100px; height: 40px; border-radius: 8px;"></div>
+                </div>
+            </div>
+
+            <!-- Skeleton: Calendario Desktop -->
+            <div class="calendar-grid">
+                <div class="skeleton-calendar">
+                    <div class="skeleton-calendar-header">
+                        <div class="skeleton skeleton-day-header"></div>
+                        <div class="skeleton skeleton-day-header"></div>
+                        <div class="skeleton skeleton-day-header"></div>
+                        <div class="skeleton skeleton-day-header"></div>
+                        <div class="skeleton skeleton-day-header"></div>
+                        <div class="skeleton skeleton-day-header"></div>
+                        <div class="skeleton skeleton-day-header"></div>
+                    </div>
+                    <div class="skeleton-calendar-body">
+                        <div class="skeleton-calendar-row">
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                        </div>
+                        <div class="skeleton-calendar-row">
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                        </div>
+                        <div class="skeleton-calendar-row">
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                        </div>
+                        <div class="skeleton-calendar-row">
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                        </div>
+                        <div class="skeleton-calendar-row">
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                            <div class="skeleton skeleton-day-cell"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skeleton: Calendario Mobile -->
+            <div class="calendar-days" style="display: none;">
+                <div class="skeleton skeleton-day-row"></div>
+                <div class="skeleton skeleton-day-row"></div>
+                <div class="skeleton skeleton-day-row"></div>
+                <div class="skeleton skeleton-day-row"></div>
+                <div class="skeleton skeleton-day-row"></div>
+            </div>
+
+            <!-- Skeleton: Legenda -->
+            <div class="legend skeleton-card">
+                <div class="skeleton" style="width: 80px; height: 20px;"></div>
+                <div class="skeleton" style="width: 80px; height: 20px;"></div>
+                <div class="skeleton" style="width: 80px; height: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- CONTEUDO REAL -->
+        <div id="realContent" style="display: none;">
+            <div class="section-header" data-tour-step="2" data-tour-title="Cronograma Mensal" data-tour-text="Aqui voce encontra o calendario do mes.">
+                <span class="section-icon"><i class="fas fa-calendar-alt"></i></span>
+                <h2 class="section-title">Cronograma Mensal</h2>
+            </div>
+
+            <div class="calendar-header" data-tour-step="3" data-tour-title="Mes e Navegacao" data-tour-text="Use os botoes para navegar entre os meses.">
+                <div class="month-year" id="month-year-display">Carregando...</div>
+                <div class="nav-buttons">
+                    <button class="nav-button" id="prev-month"><i class="fas fa-chevron-left"></i> Anterior</button>
+                    <button class="nav-button" id="next-month">Proximo <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Calendario em formato de tabela (desktop) -->
+            <div class="calendar-grid">
+                <table class="calendar" id="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Dom</th>
+                            <th>Seg</th>
+                            <th>Ter</th>
+                            <th>Qua</th>
+                            <th>Qui</th>
+                            <th>Sex</th>
+                            <th>Sab</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendar-body">
+                        <!-- Sera preenchido via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Calendario em formato vertical (mobile) -->
+            <div class="calendar-days" id="calendar-days">
+                <!-- Sera preenchido via JavaScript -->
+            </div>
+
+            <!-- Legenda -->
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color jejum"></span>
+                    <span>Jejum</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color oracao"></span>
+                    <span>Oracao</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color outro"></span>
+                    <span>Outro</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../scripts/cronograma.js"></script>
+    <script type="module" src="../scripts/tour.js"></script>
+</body>
+
+</html>
